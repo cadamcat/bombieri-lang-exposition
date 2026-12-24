@@ -1,0 +1,102 @@
+\section{The Alpöge--anonymous--Claude published statements}
+\label{sec:alpoge-stmts}
+
+The Alpöge--anonymous--Claude release \cite{Alp26} has no accompanying prose paper; its mathematical claims are defined by the 41 standalone Lean files published on 7~December 2026, each formulated over Mathlib alone with a placeholder \code{theorem statement : Statement := sorry} \ep{Stated in the Lean source; Reported by the checker}. Five files directly address the Bombieri--Lang and Vojta conjectures:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.2em]
+\item \code{BombieriLangConjecture.lean} (228 lines): weak Bombieri--Lang, an effective Ackermann-17 height/exception bound, strong Lang--Vojta finiteness over finitely generated characteristic-zero fields, and finiteness of rational points on Brody hyperbolic varieties.
+\item \code{BombieriLangHeights.lean} (428 lines): effective Ackermann-level height bounds from divisorial forms and directly from equations (projective, logarithmic, special-subvariety dichotomy, and hyperbolic), plus a partial-recursive algorithm computing height bounds from equations under Kobayashi hyperbolicity modulo~$\Delta$.
+\item \code{BombieriLangHypersurface.lean} (194 lines): existence of a single bounded integer homogeneous hypersurface $\Psi \in \ZZ[X_0,\dots,X_M]$ containing all $F$-rational points across all number fields $F/k$ of bounded degree and discriminant, both with explicit forms and from equations alone, plus existence of sized data.
+\item \code{UniformBombieriLang.lean} (104 lines): uniform non-density, uniform decomposition into non-dominating irreducible subvarieties, and uniform point counts ($\le \mathrm{ack}(23, \sigma+1)$) for affine varieties over algebraically closed fields of characteristic zero.
+\item \code{VojtaConjecture.lean} (390 lines): truncated Vojta inequalities on smooth proper integral schemes over number fields, both with explicit tower bounds and in qualitative bounded-degree and all-degree forms.
+\end{enumerate}
+Below we translate every statement into mathematical language and quote the headline Lean declarations verbatim \ep{Stated in the Lean source; Interpretation}. In the first three files, and except for \code{QuotOfSize} also in \code{VojtaConjecture.lean} (\code{UniformBombieriLang.lean} uses none of these predicates), \code{Bounded g P} for $P \in \ZZ[x_i]$ means $\deg(P) \le g$ and $\sum_{\alpha} |c_\alpha(P)| \le 2^g$; \code{Exceptional e t} means some nonzero $H \in \ZZ[x_i]$ with \code{Bounded e H} vanishes at $t$; \code{AlgOfSize g y x} means \code{Exceptional g} holds for $(x, y)$; and \code{QuotOfSize g w x} means $x = a(w)/b(w)$ with \code{Bounded g a}, \code{Bounded g b}, and $b(w) \neq 0$ \ep{Stated in the Lean source}.
+
+\subsection{\code{BombieriLangConjecture.lean}}
+\label{subsec:alpoge-blc}
+The file defines \code{Statement := BombieriLangBound ∧ LangVojtaFiniteness}, proved in two separate projects: \code{BombieriLangBound} in Project~05 and \code{LangVojtaFiniteness} in Project~01 \ep{Stated in the Lean source; Reported by the checker}.
+
+\paragraph{Projective varieties and divisorial general type.}
+For a field $k$, a \code{ProjVariety k} consists of an ambient dimension $M \in \mathbb{N}$ and a homogeneous prime ideal $I \subset k[X_0, \dots, X_M]$ with $X_b \notin I$ for some $b$---that is, an integral closed projective subscheme $V \subset \PP^M_k$ \ep{Stated in the Lean source; Interpretation}. Its function field \code{V.functionField} is the subfield of $\operatorname{Frac}(k[X_0,\dots,X_M]/I)$ generated over $k$ by all ratios $X_i/X_j$ with $X_j \notin I$. An $F$-point (\code{V.IsPoint x}) is a nonzero tuple $x \in F^{M+1}$ annihilating $I$; \code{V.PointsNotDense F} asserts the existence of a homogeneous polynomial $G \in k[X_0,\dots,X_M]$ with $G \notin I$ such that $G(x) = 0$ for all $x \in V(F)$ \ep{Stated in the Lean source}.
+
+Without invoking resolution of singularities in the statement, general type is formulated purely on the function field $K/k$ using Kähler differentials $\Omega_{K/k}$ and valuation subrings \ep{Stated in the Lean source; Interpretation}:
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+\item \code{PluriForm k K n m} is $\bigl(\bigwedge^n_K \Omega_{K/k}\bigr)^{\otimes m}$, with \code{wedgeD k n z} $= dz_1 \wedge \cdots \wedge dz_n$.
+\item \code{IsRegularOn k n m S ω} means $\omega$ is a finite $S$-linear combination of pure tensors $\bigotimes_{e=1}^m (dz_{e,1} \wedge \cdots \wedge dz_{e,n})$ with $z_{e,i} \in S$.
+\item \code{IsDivisorial k n O} means $O \subsetneq K$ is a valuation subring containing $k$ and containing elements $z_1, \dots, z_{n-1} \in O$ whose images in the residue field $\kappa(O)$ are algebraically independent over $k$ (every nonzero $P \in k[T_1,\dots,T_{n-1}]$ has valuation~$1$ at $z$).
+\item \code{IsGeneralType k K n} means $\trdeg_k K = n$ and there exist $m \in \mathbb{N}$ and $\omega_0, \dots, \omega_n \in \text{\code{PluriForm k K n m}}$ with $\omega_0 \neq 0$, $\omega_i = g_i \omega_0$ for algebraically independent $g_1, \dots, g_n \in K$, and each $\omega_i$ regular on every divisorial valuation ring $O$ of $K/k$.
+\end{itemize}
+
+\LeanSnippet{alpoge_bl_main.lean}{statements/BombieriLangConjecture.lean (lines 87--108)}
+
+\noindent\textbf{Mathematical reading of \code{BombieriLangBound}} \ep{Stated in the Lean source; Interpretation}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.2em]
+\item \emph{Weak Bombieri--Lang (\code{BombieriLang}):} For every number field $k$, every integral projective variety $V \subset \PP^M_k$ of dimension $n > 0$ whose function field $k(V)$ is of general type over $k$, and every number field extension $F/k$, the set $V(F)$ is contained in a proper hypersurface section $V \cap \{G = 0\}$ defined over $k$.
+\item \emph{Effective height/exception bound (\code{BombieriLangWith} at $G(g) = \mathrm{ack}(17, g+5)$):} Given a primitive element $\theta$ of $k$, a chart $X_b \notin I(V)$, coordinate ratios $w = (\theta, X_0/X_b, \dots, X_M/X_b)$, transcendence coordinates $t = w \circ T$ with $M + m \le g$, \code{AlgOfSize g t (w o)}, and $n+1$ regular $m$-pluricanonical forms $f_i (dt)^{\otimes m}$ with \code{QuotOfSize g w (f i)} and independent ratios (\code{BigDivisorial}), every $x \in V(F)$ with $x_b \neq 0$ either satisfies a nonzero integer relation of size $\le \mathrm{ack}(17, g+5)$ in $x(T_l)/x_b$ or has absolute logarithmic projective height
+\[
+  \frac{\operatorname{logHeight}(x)}{[F:\QQ]} \;\le\; \mathrm{ack}\bigl(17,\, g + [F:\QQ] + 5\bigr)\bigl(1 + \log|\Disc F|\bigr).
+\]
+\end{enumerate}
+
+\LeanSnippet{alpoge_bl_with.lean}{statements/BombieriLangConjecture.lean (lines 138--147)}
+
+\paragraph{Strong Lang--Vojta finiteness and Brody hyperbolicity (\code{LangVojtaFiniteness}).}
+The second conjunct combines two finiteness statements \ep{Stated in the Lean source}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.2em]
+\item \emph{Brody hyperbolicity implies Mordellicity (\code{HyperbolicFinite}):} Let $k \hookrightarrow \CC$ be a number field and $G \subset k[X_1, \dots, X_N]$ a set of homogeneous polynomials defining a projective closed subset $X \subset \PP^{N-1}_k$. If every holomorphic map $f \colon \CC \to \CC^N \setminus \{0\}$ into the affine cone of $X_{\CC}$ is projectively constant ($f(z)_i f(w)_j = f(z)_j f(w)_i$), then $X(F)$ is finite for every number field extension $F/k$.
+\item \emph{Strong Lang--Vojta over finitely generated fields (\code{LangVojtaGenerated}):} A \code{Model k K} represents an integral projective variety $V \subset \PP^M_k$ via a generic point $Y.x \in (K^\times)^{M+1}$ with $x_0 = 1$ and $k(Y.x) = K$. Given homogeneous forms $g_1, \dots, g_s$ of common degree $d$ not all vanishing on $Y.x$, a valuation ring $O$ satisfies \code{OffBoundary g d x O} if, whenever $x_b \neq 0$ and all $x_i/x_b$ lie in $O$, some normalized value $g_l(x)/x_b^d$ lies outside the maximal ideal of $O$. When $O$ contains the coefficients of the $g_l$, this value is then a unit of $O$, so the reduction avoids $D = \{g_1 = \cdots = g_s = 0\}$. A pluriform satisfies \code{IsLogOn g d x O ω} if it is an $O$-linear combination of tensors of $d\log z_{a,e,i}$ with $z_{a,e,i} \in K^\times$ required to be $O$-units whenever \code{OffBoundary} holds; \code{IsLogGeneralType} asks for $n+1$ such forms with independent ratios across all valuation subrings $O$ of $K/k$. Then for every finitely generated field $k$ of characteristic zero and every such pair of dimension $n > 0$, there exists a \emph{single} homogeneous $G \in k[X_0,\dots,X_M]$ not vanishing on $Y.x$ such that for every finitely generated extension $F/k$ and every finite subset $T \subset F$, the set of $F$-points of $V \setminus \{G = 0\}$ satisfying \code{OffBoundary} at every valuation subring $O$ of $F$ with $O \supseteq T$ is finite; these $O$ need not contain $k$.
+\end{enumerate}
+
+\LeanSnippet{alpoge_hyperbolic_finite.lean}{statements/BombieriLangConjecture.lean (lines 174--179)}
+
+\LeanSnippet{alpoge_lang_vojta_generated.lean}{statements/BombieriLangConjecture.lean (lines 205--211)}
+
+Taking $s = 1$, $d = 0$, $g_0 = 1$, and $T = \emptyset$ makes \code{OffBoundary} hold tautologically, so \code{LangVojtaGenerated} specializes directly to strong Bombieri--Lang for rational points $(V \setminus \{G = 0\})(F)$ over every finitely generated extension $F/k$ \ep{Interpretation}.
+
+\subsection{\code{BombieriLangHeights.lean}}
+The file states \code{Statement := WithForms ∧ FromEquations ∧ ExplicitlyComputed}, proved across Projects~05, 04, and~09 respectively \ep{Stated in the Lean source; Reported by the checker}:
+\begin{itemize}[leftmargin=1.6em,itemsep=0.25em]
+\item \emph{\code{WithForms} (Project~05):} Works on an \code{AbcStatement.Pair} over $\QQ$---a generic point $x \in (K^\times)^{M+1}$ ($x_0 = 1$, $\QQ(x) = K$), a derivation basis of $\operatorname{Der}_\QQ(K, K)$, and homogeneous integer boundary forms $g_1, \dots, g_r$ not all vanishing at $x$---with truncated contact count \code{P.truncCount y} normalized by $[F:\QQ]$. It asserts \code{LangVojtaWith} at $G(g) = \mathrm{ack}(17, g+5)$: given bounded data and $n+1$ divisorial log forms of weight $m$ with independent ratios, every $F$-specialization $y$ of $x$ either has $y \circ T$ exceptional of size $\le G(g)$ or satisfies
+\[
+  \frac{\operatorname{logHeight}(y)}{[F:\QQ]} \;\le\; G(g)\,\text{\code{P.truncCount y}} + G\bigl(g + [F:\QQ]\bigr)\bigl(1 + \log|\Disc F|\bigr).
+\]
+It also proves \code{LogFormsAreDivisorial}: scheme-regular log forms (\code{IsLogForm}) satisfy the divisorial condition (\code{IsDivisorialForm}) \ep{Stated in the Lean source}.
+\item \emph{\code{FromEquations} (Project~04):} Combines seven Ackermann height bounds (at levels 19 and 21) stated without requiring size bounds on the pluricanonical forms themselves \ep{Stated in the Lean source}. Using \code{HeightTransfer.Site M} (a generic point $x \in K^{M+1}$ over $\QQ$ with transcendence basis $x \circ T$ and dual derivations $D_i$), four projective theorems (\code{Level}, \code{General}, \code{Special}, \code{Hyperbolic}) and three logarithmic counterparts (\code{LogarithmicHeights.General}, \code{Special}, \code{Hyperbolic}) bound the \emph{unnormalized} Mathlib height $\operatorname{logHeight}(y)$:
+  \begin{itemize}[leftmargin=1.4em,itemsep=0.15em]
+  \item \code{ProjectiveHeights.General} (level~19): if $X$ is a \code{Site} of size $g$ with $M \le g$ and \code{IsGeneralType ℚ X.K X.n}, every $F$-specialization $y$ either satisfies a size-$\mathrm{ack}(19, g+5)$ relation in $y \circ T$ or has $\operatorname{logHeight}(y) \le \mathrm{ack}(19, g+[F:\QQ]+5)(1+\log|\Disc F|)$.
+  \item \code{ProjectiveHeights.Special} (level~21): for every $y \in F^{M+1}$ with $y_0 = 1$ ($M \le g$), either $\operatorname{logHeight}(y) \le \mathrm{ack}(21, g+[F:\QQ]+5)(1+\log|\Disc F|)$ or $y$ specializes from a positive-dimensional \code{Site} of size $\le \mathrm{ack}(21, g+5)$ that is \emph{not} of general type and satisfies every size-$g$ integer relation that $y$ satisfies.
+  \item \code{ProjectiveHeights.Hyperbolic} (level~21): for a projective zero locus \code{zerosAt θ E} over a number field $F \hookrightarrow \CC$ with $\theta$ algebraic of size $\le g$ and forms in $\ZZ[\theta][y_0,\dots,y_M]$ of size $\le g$, if the complex cone has no nonconstant entire curve (\code{NoEntireCurve}) or is Kobayashi hyperbolic modulo $\{h = 0\}$ (\code{HyperbolicModulo}, defined via Poincaré-length chains \code{Chain} of holomorphic discs) with $h(\theta, y) \neq 0$, then $\operatorname{logHeight}(y) \le \mathrm{ack}(21, g+[F:\QQ]+6)(1+\log|\Disc F|)$.
+  \item The three \code{LogarithmicHeights} statements bound $\operatorname{logHeight}(y)$ by $G(g)$ times a truncated boundary count (\code{count B e y} or \code{boundary θ B e y}) plus $G(g+[F:\QQ])(1+\log|\Disc F|)$, with $G(g) = \mathrm{ack}(19, g+5)$ for \code{General} and $G(g) = \mathrm{ack}(21, g+5)$ for \code{Special} and \code{Hyperbolic}. The logarithmic \code{Hyperbolic} is not the exact analogue of the projective one: it takes $\theta$ in the ring of integers of $F$, assumes \code{HyperbolicModulo} with no \code{NoEntireCurve} alternative, and has $g+5$ where the projective one has $g+6$ \ep{Stated in the Lean source}.
+  \end{itemize}
+\item \emph{\code{ExplicitlyComputed} (Project~09):} Asserts \code{HyperbolicAlgorithm}: there exists a partial-recursive function \code{f : (ℕ × SearchProcedure × List SearchProcedure × List SearchProcedure) × ℕ →. ℕ} that, given integer polynomial codes for an ambient dimension $N$, an irreducible minimal polynomial $w$ of $\theta \in \CC$, and homogeneous equation lists $G, H$ such that the cone of $G$ is Kobayashi hyperbolic modulo the cone of $H$, together with a degree $d$, halts with a constant $C$ such that every $F$-point $y$ off $\{H = 0\}$ over every degree-$d$ number field $F$ containing a root $t$ of $w$ satisfies $\operatorname{logHeight}(y) \le C(1 + \log|\Disc F|)$ \ep{Stated in the Lean source}.
+\end{itemize}
+
+\subsection{\code{BombieriLangHypersurface.lean}}
+Proved in full in Project~04, \code{Statement := WithForms ∧ FromEquations ∧ SizedDataExist} upgrades height bounds to the existence of a single integer hypersurface, of explicitly bounded size, covering all points over number fields of bounded degree and discriminant \ep{Stated in the Lean source; Reported by the checker}:
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+\item \emph{\code{WithForms} (\code{OneHypersurface} at $\mathrm{ack}(17, g+5)$):} Given sized variety data and explicit pluricanonical forms (\code{BigDivisorial}) of size $g$ with $n > 0$, for every $d, D \in \mathbb{N}$ there exists a homogeneous integer polynomial $\Psi \in \ZZ[X_0,\dots,X_M]$ not in $V.\text{\code{ideal}}$, with explicit doubly-exponential size bound in $G(g)$, $d$, $G(g+d)$, and $\log_2 D$, that vanishes on $V(F)$ for all number fields $F/k$ with $[F:\QQ] \le d$ and $|\Disc F| \le D$.
+\item \emph{\code{FromEquations} (\code{GeneralOver} and \code{OneHypersurfaceOver} at $\mathrm{ack}(19, g+6)$):} Removes the size bound on the pluricanonical forms, assuming only \code{V.M ≤ g}, \code{AlgOfSize g t (w o)}, and the qualitative hypothesis \code{IsGeneralType k V.functionField n}.
+\item \emph{\code{SizedDataExist}:} Proves that every \code{ProjVariety k} over a number field $k$ satisfying \code{IsGeneralType k V.functionField n} admits a primitive element $\theta$, chart $b$, degree $m$, transcendence indices $T$, forms $f$, and threshold $g_0$ meeting all size hypotheses for all $g \ge g_0$ \ep{Stated in the Lean source}.
+\end{itemize}
+
+\LeanSnippet{alpoge_hypersurface_general.lean}{statements/BombieriLangHypersurface.lean (lines 143--166)}
+
+\subsection{\code{UniformBombieriLang.lean}}
+Proved in full in Project~04, \code{UniformBombieriLang.lean} formulates Caporaso--Harris--Mazur-style uniformity for affine algebraic sets $X \subset \AAff^N_k$ over any algebraically closed field $k$ of characteristic zero \ep{Stated in the Lean source; Reported by the checker}. Here \code{BirationalTypes.GeneralType k K} asks for a finitely generated extension $K/k$, a transcendence basis $z_1, \dots, z_n$ with dual derivations $D_1, \dots, D_n$, an integer $m > 0$, and $g \in K^\times$ such that $g$ and $g z_1, \dots, g z_n$ are \code{Regular D m} on every discrete valuation subring $O$ of $K/k$ (each equals $a \det(D_i(u_j))^m$ with $a, u_j \in O$). A set $X \subset \AAff^N_k$ is \code{CutOutInWeight δ} if it is the common zero locus of polynomials of total degree $\le \delta$; \code{Dominates δ X} means $X$ is irreducible and admits a dominant rational map (given by degree-$\le \delta$ polynomials) to a positive-dimensional ($W \neq \bot$) field of general type \ep{Stated in the Lean source}.
+
+\LeanSnippet{alpoge_uniform_bl.lean}{statements/UniformBombieriLang.lean (lines 86--96)}
+
+\noindent\textbf{Mathematical reading} \ep{Stated in the Lean source; Interpretation}: Fix $\sigma \ge N$, an algebraically closed field $k$ of characteristic zero, an arbitrary algebraically independent set $t \subset k$ over $\QQ$ (taking $t = \emptyset$ gives $\QQ(t) = \QQ$), any intermediate field $K / \QQ(t)$ of degree $\le \sigma$, and any $X \subset \AAff^N_k$ cut out in degree $\le \sigma$. Put $B = \mathrm{ack}(23, \sigma + 1)$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.15em]
+\item \code{Uniform}: If $X$ dominates some positive-dimensional variety of general type, there exists a polynomial $P \in k[x_1,\dots,x_N]$ of degree $\le B$, nonvanishing on $X$, that vanishes on all of $X(K)$.
+\item \code{Lang}: $X(K)$ is covered by at most $B$ irreducible closed subsets $Z \subseteq X$, each cut out in degree $\le B$, none of which dominates any positive-dimensional variety of general type.
+\item \code{Count}: If every subvariety of $X$ (equivalently every generic point $\xi$ of a subvariety of $X$) has function field of general type over $k$, then $|X(K)| \le B$, uniformly in the coefficients of $X$ and the discriminant of $K$.
+\end{enumerate}
+
+\subsection{\code{VojtaConjecture.lean}}
+Proved in Project~06 \ep{Reported by the checker}, \code{VojtaConjecture.lean} works on a scheme-theoretic \code{Variety k}: an integral, proper, smooth scheme $X \to \Spec k$ of relative dimension \code{dim} over a number field $k$, with Cartier divisors \code{V.Divisor} specified by local equations in $k(X)$, Weil local heights \code{Divisor.IsWeilFunction}, canonical divisors \code{IsCanonical}, formal-smooth/completion normal crossings \code{IsNormalCrossings}, and big divisors \code{IsBig} \ep{Stated in the Lean source}. Its \code{Statement} is the conjunction of two theorems:
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+\item \code{vojtaExplicit} (\code{VojtaExplicitWith fiveExponentials threeFold}): Given an explicit affine atlas and size-$g$ data $\Delta$ for $(K, D, A)$ with Weil moduli $N$, provides both a bounded-degree inequality (coefficient~$1$ on \code{logRoot F} $= \log|\Disc F|/[F:\QQ]$, explicit additive error via a three-fold exponential tower) and an all-degree inequality (error multiplying $1 + \text{\code{logRoot F}}$ by $\log(2[F:\QQ])^B$) outside an explicit closed exceptional set $\Delta.\text{\code{exceptional}}(\max(G(g), B))$.
+\item \code{vojtaBothDegrees} (\code{VojtaBothDegrees}): Qualitative version quantifying over all number fields $k$, smooth proper integral $V/k$, canonical $K$, normal crossings $D$, big $A$, and $\varepsilon > 0$, giving both the bounded-degree inequality (with $Z$ depending on $r, \varepsilon$ and error $\text{\code{logRoot F}} + C$) and an all-degree inequality with a single $Z$ and error $C \log(2[F:\QQ])^B (1 + \text{\code{logRoot F}})$ \ep{Stated in the Lean source}:
+\end{itemize}
+
+\LeanSnippet{alpoge_vojta_both_degrees.lean}{statements/VojtaConjecture.lean (lines 347--360)}

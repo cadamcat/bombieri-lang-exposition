@@ -1,0 +1,119 @@
+[
+  {
+    "file": "oai_truncated_vojta.lean",
+    "source_tree": "openai-math",
+    "source_path": "lean/ComparatorChallenges/TruncatedVojta.lean",
+    "start_line": 281,
+    "end_line": 293,
+    "expected_token": "theorem truncated_height_inequality",
+    "sha256": "db9fd20d3779d40241832e17de4837fce43b0430f0c6dffd011bd6b8077fb112"
+  },
+  {
+    "file": "oai_exceptional_union.lean",
+    "source_tree": "openai-math",
+    "source_path": "lean/ComparatorChallenges/TruncatedVojta.lean",
+    "start_line": 318,
+    "end_line": 331,
+    "expected_token": "def exceptionalUnion",
+    "sha256": "5cde13dfae853f8c3241178bc5a942082574e16794f9b848b1abd63bc9edc40a"
+  },
+  {
+    "file": "oai_height_bound_on_open.lean",
+    "source_tree": "openai-math",
+    "source_path": "lean/ComparatorChallenges/TruncatedVojta.lean",
+    "start_line": 381,
+    "end_line": 394,
+    "expected_token": "theorem height_bound_on_open",
+    "sha256": "e6d50d38fdda515d6c5b93137006d737d7719d13293fe9dd0813e49d2d365156"
+  },
+  {
+    "file": "oai_strong_bombieri_lang.lean",
+    "source_tree": "openai-math",
+    "source_path": "lean/ComparatorChallenges/TruncatedVojta.lean",
+    "start_line": 405,
+    "end_line": 424,
+    "expected_token": "theorem strong_bombieri_lang",
+    "sha256": "0db8a8640b4beb368f3eaeaed50f4becb84d464a19e7380038cf064f3f79abec"
+  },
+  {
+    "file": "oai_effective_vojta.lean",
+    "source_tree": "openai-math",
+    "source_path": "lean/ComparatorChallenges/EffectiveVojta.lean",
+    "start_line": 1039,
+    "end_line": 1059,
+    "expected_token": "theorem solve_correct",
+    "sha256": "eb9930953982ffa8e100ef8b06727f422a8828ad6f71273cbbc7ebd94d47e56e"
+  },
+  {
+    "file": "oai_relative_vojta.lean",
+    "source_tree": "openai-math",
+    "source_path": "lean/ComparatorChallenges/UnboundedVojta.lean",
+    "start_line": 284,
+    "end_line": 300,
+    "expected_token": "theorem relative_truncated_height_inequality",
+    "sha256": "209e3d4f4806f6c468e27e91317f80dd67bccae228d13800f1a0691911b6cd52"
+  },
+  {
+    "file": "alpoge_bl_main.lean",
+    "source_tree": "readable-edition",
+    "source_path": "statements/BombieriLangConjecture.lean",
+    "start_line": 87,
+    "end_line": 108,
+    "expected_token": "def BombieriLang",
+    "sha256": "23d88403ffd0b71d707b51183f7c9194f47204e3cabbc191bd06b771f3aef1d0"
+  },
+  {
+    "file": "alpoge_bl_with.lean",
+    "source_tree": "readable-edition",
+    "source_path": "statements/BombieriLangConjecture.lean",
+    "start_line": 138,
+    "end_line": 147,
+    "expected_token": "def BombieriLangWith",
+    "sha256": "63ac9c2c293d93e41a29df3318cb49ee0ed71dc666068f0236bb74623a7fe1ae"
+  },
+  {
+    "file": "alpoge_hyperbolic_finite.lean",
+    "source_tree": "readable-edition",
+    "source_path": "statements/BombieriLangConjecture.lean",
+    "start_line": 174,
+    "end_line": 179,
+    "expected_token": "def HyperbolicFinite",
+    "sha256": "ab6b93ae2c2d7ce38bbac3bc514bbbb9348b1e3c54c7d62cd3c1e801bec9c304"
+  },
+  {
+    "file": "alpoge_lang_vojta_generated.lean",
+    "source_tree": "readable-edition",
+    "source_path": "statements/BombieriLangConjecture.lean",
+    "start_line": 205,
+    "end_line": 211,
+    "expected_token": "def LangVojtaGenerated",
+    "sha256": "f455bbca48c4fe28fb7bdd8a71c1d439a449aea46344c6299d78ba8b152b39e5"
+  },
+  {
+    "file": "alpoge_uniform_bl.lean",
+    "source_tree": "readable-edition",
+    "source_path": "statements/UniformBombieriLang.lean",
+    "start_line": 86,
+    "end_line": 96,
+    "expected_token": "def Uniformly",
+    "sha256": "014b86481c83a43db7809069f60e89953f8557d085d8586f80f389f33fd220fd"
+  },
+  {
+    "file": "alpoge_vojta_both_degrees.lean",
+    "source_tree": "readable-edition",
+    "source_path": "statements/VojtaConjecture.lean",
+    "start_line": 347,
+    "end_line": 360,
+    "expected_token": "def VojtaBothDegrees",
+    "sha256": "2290e66bfc5a0d1dc01449825d01729ea69f9e577f99e813b669146c8fa941da"
+  },
+  {
+    "file": "alpoge_hypersurface_general.lean",
+    "source_tree": "readable-edition",
+    "source_path": "statements/BombieriLangHypersurface.lean",
+    "start_line": 143,
+    "end_line": 166,
+    "expected_token": "def GeneralOver",
+    "sha256": "5846b28f5c214eaeaa6363695613de525150ec20a948c35051f9b9e7e636cea9"
+  }
+]

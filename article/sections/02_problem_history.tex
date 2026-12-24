@@ -1,0 +1,99 @@
+\section{The Bombieri--Lang conjecture and its arithmetic--geometric context}
+\label{sec:history}
+
+\subsection{Varieties of general type and birational invariance}
+Let $K$ be a number field and let $X$ be a smooth projective geometrically integral variety over $K$ of dimension $d \ge 1$. Write $\Omega^1_{X/K}$ for the cotangent bundle of $X$ and $\omega_X = \det \Omega^1_{X/K} = \bigwedge^d \Omega^1_{X/K}$ for its canonical line bundle, with corresponding canonical divisor class $K_X$ \ep{Classical}.
+
+\begin{definition}[General type \ep{Classical}]
+A line bundle $L$ on a projective integral $K$-variety $X$ of dimension $d$ is \emph{big} if there exists a constant $c > 0$ such that
+\[
+  \dim_K H^0\bigl(X, L^{\otimes m}\bigr) \ge c\,m^d
+\]
+for all sufficiently large and divisible positive integers $m$ \cite{Laz04}. The smooth projective variety $X$ is \emph{of general type} if $\omega_X$ is big, equivalently if its Kodaira dimension $\kappa(X)$ equals $d = \dim X$.
+\end{definition}
+
+Three standard characterizations of bigness play a central role when comparing formalizations \ep{Classical}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.25em]
+\item \emph{Kodaira's lemma:} $L$ is big if and only if for some (equivalently every) ample line bundle $H$ on $X$, there exist an integer $m \ge 1$ and an effective divisor $E$ such that $L^{\otimes m} \cong H \otimes \OO_X(E)$ \cite[Cor.~2.2.7]{Laz04}.
+\item \emph{Pluricanonical map:} $\omega_X$ is big if and only if for some $m \ge 1$, the rational map $\Phi_{|m K_X|} \colon X \dashrightarrow \PP\bigl(H^0(X, \omega_X^{\otimes m})^\vee\bigr)$ has $d$-dimensional image; equivalently, there exist $d+1$ global sections $\omega_0, \dots, \omega_d \in H^0(X, \omega_X^{\otimes m})$ with $\omega_0 \neq 0$ whose ratios $\omega_1/\omega_0, \dots, \omega_d/\omega_0 \in K(X)$ are algebraically independent over $K$.
+\item \emph{Birational invariance:} If $f \colon Y \to X$ is a birational morphism of smooth projective varieties over a characteristic-zero field, then $K_Y \sim f^* K_X + E_f$ for an effective $f$-exceptional divisor $E_f$, whence $H^0(Y, \omega_Y^{\otimes m}) \cong H^0(X, \omega_X^{\otimes m})$ for all $m \ge 0$. Thus being of general type depends only on the function field $K(X)$ (and by Hironaka's resolution of singularities \cite{Hir64}, extends unambiguously to arbitrary integral projective varieties over $K$).
+\end{enumerate}
+
+For a smooth projective curve ($d = 1$) of genus $g$, Riemann--Roch gives $\deg \omega_X = 2g - 2$, so $X$ is of general type precisely when $g \ge 2$ \ep{Classical}. For a smooth hypersurface of degree $e$ in $\PP^{d+1}$, the adjunction formula gives $\omega_X \cong \OO_X(e - d - 2)$, so $X$ is of general type precisely when $e \ge d + 3$ (e.g., surfaces of degree $e \ge 5$ in $\PP^3$) \ep{Classical}.
+
+For a logarithmic pair $(X, D)$ consisting of a smooth projective variety $X$ and a reduced simple normal crossings divisor $D \subset X$, the \emph{log canonical bundle} is $\omega_X(D) = \det \Omega^1_{X/K}(\log D)$. More generally, for an arbitrary integral projective variety $X$ and proper closed subset $D \subsetneq X$ over a field of characteristic zero, $(X, D)$ is \emph{of log general type} if on a projective log resolution $f \colon V \to X$ with $\Delta = (f^{-1}D)_{\mathrm{red}}$ having simple normal crossings, the bundle $\omega_V(\Delta)$ is big; as in the non-logarithmic case, this condition is independent of the chosen resolution \ep{Classical}.
+
+\subsection{Weak, strong, and geometric forms of Bombieri--Lang}
+Write $X(K)$ for the set of $K$-rational points of $X$. Since birational morphisms are isomorphisms over dense open subsets, Zariski non-density of $X(K)$ is a birational invariant of varieties over $K$ \ep{Classical}.
+
+\begin{conjecture}[Weak Bombieri--Lang \ep{Classical}]
+\label{conj:weak-bl}
+Let $K$ be a number field and let $X$ be a smooth projective geometrically integral variety over $K$ of dimension $d \ge 1$. If $X$ is of general type, then $X(K)$ is not Zariski dense in $X$: there exists a proper Zariski-closed subset $Z \subsetneq X$ such that $X(K) \subseteq Z(K)$.
+\end{conjecture}
+
+Around 1980, Bombieri posed Conjecture~\ref{conj:weak-bl} for surfaces; Lang formulated it in all dimensions and integrated it into a broader conjecture linking rational points to complex hyperbolicity \cite{Lan86} \ep{Classical}. Because $X$ may contain proper subvarieties that are not of general type (rational curves, elliptic curves, abelian subvarieties), $X(K)$ need not be finite when $d \ge 2$. Lang therefore proposed isolating the geometric source of infinite families of rational points.
+
+Given a projective integral variety $X$ and a proper closed subset $D \subsetneq X$ over an algebraically closed field $k$ of characteristic zero, define the \emph{geometric exceptional locus}
+\begin{equation}
+\label{eq:geom-exc}
+  E(X, D) \;=\; D \;\cup\; \bigcup_{\substack{Y \subset X \text{ integral closed}\\ \dim Y \ge 1,\; Y \not\subset D\\ (Y,\, Y \cap D) \text{ not log general type}}} Y.
+\end{equation}
+When $D = \emptyset$, $E(X) = E(X, \emptyset)$ is the union of all positive-dimensional closed subvarieties of $X$ that fail to be of general type.
+
+\begin{conjecture}[Geometric and strong Bombieri--Lang \cite{Lan86,CHM97} \ep{Classical}]
+\label{conj:strong-bl}
+Let $X$ be a projective geometrically integral variety of general type over a number field $K$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.2em]
+\item \emph{Lang's geometric conjecture:} The union $E(X_{\Kbar})$ is a proper Zariski-closed subset of $X_{\Kbar}$ (and therefore descends to a proper closed $K$-subset $E(X) \subsetneq X$).
+\item \emph{Strong Bombieri--Lang (arithmetic form):} There exists a proper Zariski-closed subset $Z \subsetneq X_{\Kbar}$ such that $(X \setminus Z)(L)$ is finite for every finite extension $L/K$. In Lang's sharp formulation, one may take $Z = E(X_{\Kbar})$ (and $L/K$ any finitely generated extension of characteristic zero).
+\end{enumerate}
+\end{conjecture}
+
+Lang also proposed a second description of the exceptional set: the Zariski closure of the images of all nonconstant rational maps from abelian varieties and from $\PP^1$ to $X$ \cite{Lan86,MathDB316090}. The closure of such an image is never of general type, so this set lies in $E(X)$ whenever $E(X)$ is closed; that the two sets are equal is itself conjectural \ep{Classical}.
+
+Note the logical hierarchy \ep{Classical}:
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+\item Strong Bombieri--Lang with an existential proper closed $Z \subsetneq X_{\Kbar}$ immediately implies weak Bombieri--Lang over every finite extension $L/K$: since $(X \setminus Z)(L)$ is finite and $\dim X \ge 1$, adjoining finitely many closed points to $Z$ leaves a proper closed subset containing $X(L)$.
+\item Conversely, assuming Lang's geometric conjecture (that $E(X_{\Kbar})$ is proper and closed), Noetherian induction on the irreducible components of the Zariski closure $\overline{X(L)}$ shows that weak Bombieri--Lang over all finite extensions implies finiteness of $(X \setminus E(X_{\Kbar}))(L)$ for all finite extensions $L/K$ \ep{Classical}. Bresciani further proved that Lang's geometric conjecture together with weak Bombieri--Lang over $\QQ$ implies strong Bombieri--Lang over all finitely generated fields of characteristic zero \cite{Bre22} \ep{Classical}.
+\item Caporaso, Harris, and Mazur \cite{CHM97} proved that weak Bombieri--Lang for all varieties of general type over a number field $K$ implies a uniform bound $B(g, K)$ on $|C(K)|$ for every smooth projective curve $C/K$ of genus $g \ge 2$, depending only on $g$ and $K$ \ep{Classical}.
+\end{itemize}
+
+\subsection{The Green--Griffiths--Lang circle and Vojta's conjecture}
+Lang embedded Bombieri--Lang inside a conjectural equivalence between three notions of hyperbolicity for a smooth projective variety $X$ over a number field $K \hookrightarrow \CC$ \cite{Lan86} \ep{Classical}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.2em]
+\item \emph{Algebraic:} Every positive-dimensional subvariety of $X_{\CC}$ is of general type (i.e., $E(X_{\CC}) = \emptyset$).
+\item \emph{Analytic (Brody / Kobayashi):} Every holomorphic map $\CC \to X(\CC)$ is constant (for compact complex manifolds, Brody's lemma equates this with Kobayashi hyperbolicity: the Kobayashi pseudodistance $d_X$ is a metric). More generally, $X(\CC)$ is Kobayashi hyperbolic modulo a closed subset $\Delta$ if $d_X(p, q) > 0$ whenever $p \neq q$ and not both $p, q$ lie in $\Delta$.
+\item \emph{Arithmetic (Mordellicity):} $X(L)$ is finite for every finite extension $L/K$ (or more generally, $(X \setminus Z)(L)$ is finite off the special locus).
+\end{enumerate}
+The \emph{Green--Griffiths--Lang conjecture} is a separate implication, the complex-analytic counterpart of strong Bombieri--Lang: if $X$ is of general type, every nonconstant entire holomorphic curve $\CC \to X(\CC)$ has image contained in a fixed proper Zariski-closed subset $Z \subsetneq X_{\CC}$ \cite{GG80,Lan86,Dem11} \ep{Classical}.
+
+A parallel arithmetic engine comes from Vojta's dictionary between Nevanlinna value-distribution theory and Diophantine approximation \cite{Voj87,Voj98,Voj10} \ep{Classical}. Fix a number field $K$, a finite set $S$ of places of $K$ containing the archimedean places, a smooth proper integral $K$-variety $X$, a reduced normal crossings divisor $D$ on $X$, and a big line bundle $A$ on $X$. For an algebraic point $x \in (X \setminus D)(\Kbar)$ with field of definition $F = K(x)$, let
+\[
+  d(F) \;=\; \frac{\log |\Disc F|}{[F:\QQ]}
+\]
+be the normalized logarithmic root discriminant, and let $N_S^{(1)}(D, x)$ be the normalized \emph{truncated counting function}
+\[
+  N_S^{(1)}(D, x) \;=\; \frac{1}{[F:\QQ]} \sum_{\substack{w \nmid S \\ x \bmod w \in \mathcal{D}}} \log \#\kappa(w),
+\]
+where $\mathcal{D}$ is the closure of $D$ in a proper model of $X$ over $\OO_{K,S}$ and each finite place $w$ of $F$ meeting $\mathcal{D}$ is counted with multiplicity~$1$ regardless of its order of contact \ep{Classical}. Using absolute logarithmic Weil heights $h_L$ \cite{HS00}, Vojta's truncated bounded-degree height conjecture \cite[Conj.~2.3]{Voj98} asserts that for every integer $r \ge 1$ and real $\varepsilon > 0$, there exists a proper Zariski-closed subset $Z = Z(X, D, A, r, \varepsilon) \subsetneq X$ containing $D$ such that
+\begin{equation}
+\label{eq:vojta-trunc}
+  h_{K_X + D}(x) \;\le\; d(K(x)) + N_S^{(1)}(D, x) + \varepsilon\, h_A(x) + O(1)
+\end{equation}
+for all $x \in (X \setminus Z)(\Kbar)$ with $[K(x) : K] \le r$ \ep{Classical}.
+
+\begin{remark}[How Vojta implies weak Bombieri--Lang \ep{Classical}]
+Take $D = \emptyset$, $A = K_X$ (big when $X$ is of general type), $r = 1$, and $\varepsilon = 1/2$ in~\eqref{eq:vojta-trunc}. For $x \in (X \setminus Z)(K)$, we have $d(K(x)) = d(K)$ (constant) and $N_S^{(1)}(\emptyset, x) = 0$, so~\eqref{eq:vojta-trunc} gives $\frac{1}{2} h_{K_X}(x) \le d(K) + O(1)$, hence $h_{K_X}(x)$ is bounded on $(X \setminus Z)(K)$. By Kodaira's lemma, $m K_X \sim H + E$ with $H$ ample and $E$ effective, so $h_H(x) \le m h_{K_X}(x) + O(1)$ is bounded on $(X \setminus (Z \cup \operatorname{Supp} E))(K)$. By Northcott's theorem, $(X \setminus (Z \cup \operatorname{Supp} E))(K)$ is finite. Thus $X(K)$ is not Zariski dense in $X$.
+\end{remark}
+
+On $\PP^1$ with $D = [0] + [1] + [\infty]$, we have $K_{\PP^1} + D \cong \OO(1)$ and $N^{(1)}(D, a/c) = \log \rad(abc)$ for coprime positive integers $a + b = c$, so~\eqref{eq:vojta-trunc} at $r = 1$ specializes to the $abc$ conjecture \cite{Voj98}; Elkies showed that $abc$ over number fields implies Mordell's conjecture \cite{Elk91} \ep{Classical}. Levin \cite{Lev12} gave examples of semistable elliptic surfaces for which, if Vojta's bounded-degree conjecture holds for them, the exceptional set $Z$ must depend on the degree bound $r$ (as recalled in \mscite{Section~1.4, p.~5}{208-218}) \ep{Classical}.
+
+\subsection{Known cases apart from the December 2026 claims}
+Apart from the December 2026 claims, the unconditional results toward Bombieri--Lang fall into four principal groups \ep{Classical}:
+\begin{itemize}[leftmargin=1.6em,itemsep=0.25em]
+\item \emph{Curves ($d = 1$):} Faltings \cite{Fal83} proved Mordell's conjecture using the Tate and Shafarevich conjectures for abelian varieties. Vojta \cite{Voj91} and Bombieri \cite{Bom90} subsequently gave Diophantine-approximation proofs via Arakelov/height inequalities on $C \times C$.
+\item \emph{Subvarieties of abelian varieties:} Faltings \cite{Fal91,Fal94} proved that for any closed subvariety $X$ of an abelian variety $A$ over a number field $K$, $X(K)$ lies in a finite union of translates of abelian subvarieties contained in $X$. Combined with Kawamata's structure theorem \cite{Kaw80} (which characterizes the special locus of $X$ as the union of positive-dimensional abelian translates in $X$), this proves strong Bombieri--Lang for all general-type subvarieties of abelian varieties.
+\item \emph{Positivity of the cotangent bundle:} Moriwaki \cite{Mor95} deduced from Faltings' theorem that $X(K)$ is finite whenever $\Omega^1_X$ is ample and globally generated.
+\item \emph{Function-field analogues:} The geometric analogue over function fields is also open in general; Xie and Yuan \cite{XY26} proved it for ramified covers of abelian varieties.
+\end{itemize}
+The conjecture is open for general surfaces of general type over number fields, for example smooth surfaces of degree at least~$5$ in $\PP^3$, and for ramified covers of abelian varieties over number fields \cite{MathDB316090} \ep{Classical}.

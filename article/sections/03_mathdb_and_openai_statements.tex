@@ -1,0 +1,102 @@
+\section{MathDB \#316090 and OpenAI's manuscript and Lean statements}
+\label{sec:openai-stmts}
+
+\subsection{The MathDB \#316090 target statement}
+MathDB entry \#316090 (\code{rd0a63742148}, status updated 22~December 2026 \cite{MathDB316090}) defines the problem precisely as Conjecture~\ref{conj:weak-bl}: for every number field $K$ and every smooth projective geometrically integral variety $X/K$ of dimension $d \ge 1$ whose canonical bundle $\omega_X$ is big ($\dim_K H^0(X, \omega_X^{\otimes m}) \ge c m^d$ for some $c > 0$ and all sufficiently large divisible $m$), the set $X(K)$ is not Zariski dense in $X$ \ep{Classical}. The record notes that non-density is birational, mentions Lang's strong form (Conjecture~\ref{conj:strong-bl}(2)), and specifies: ``The problem here is the non-density statement above'' \cite{MathDB316090}. It also records Lang's proposal that the exceptional set of the strong form can be taken to be the Zariski closure of the images of all nonconstant rational maps from abelian varieties and $\PP^1$ (see Section~\ref{sec:history}). Its label is \emph{Open $\cdot$ progress reported} and its status is ``CLAIMED PROGRESS - unverified'', because ``no independent assessment has confirmed'' that the claimed proofs establish the stated result; a separate caveat says that the checked formal statements may not capture the standard conjecture or its full quantification over number fields \cite{MathDB316090}.
+
+\subsection{Main theorems of OpenAI's 11 December 2026 manuscript}
+OpenAI's preprint \emph{Vojta's conjecture and strong Bombieri--Lang} \cite{OAI26} (113 pages) states three headline theorems in its Introduction and a companion geometric theorem in Section~14 \ep{Paper claim}:
+
+\begin{claimstmt}[OpenAI Theorem~A: Effective truncated Vojta inequality, \mscite{Theorem~A, p.~2}{75-86} \ep{Paper claim}]
+Let $X$ be smooth, proper, and integral over a number field $K$ (dimension $0$ allowed; geometric integrality not required). Let $D$ be a reduced divisor with étale-local geometric normal crossings (possibly empty), and let $A$ be a big line bundle on $X$. Given finite presentations of these data, a finite place set $S$ containing all archimedean places, a proper counting model $\mathcal{X}/\OO_{K,S_0}$ ($S_0 \supseteq S$) with closed contact subscheme $\mathcal{D}$ of generic support $D$, height presentations (via differences of globally generated bundles on a projective modification $Y \to X$ and a nonempty affine chart in the isomorphism locus), an integer $r \ge 1$, and a rational $\varepsilon > 0$, one can compute a proper closed $K$-subset $Z \subsetneq X$ containing $D$ and a positive integer $C$ such that
+\[
+  h_{K_X + D}(x) \;\le\; d(F) + N_S^{(1)}(D, x) + \varepsilon\, h_A(x) + C
+\]
+for every $x \in (X \setminus Z)(\Kbar)$ with $F = K(x)$ and $[F : K] \le r$. If $\dim X > 0$, any integer $C$ may be prescribed in advance, allowing $Z$ to depend on $C$. With $O(1)$ in place of $C$, the inequality holds for arbitrary Weil heights and every real $\varepsilon > 0$.
+\end{claimstmt}
+
+Specializing Theorem~A to $(\PP^1, [0] + [1] + [\infty])$ yields \mscite{Corollary~1.1, p.~3}{112-120}: effective bounded-degree $abc$ over $\QQ$ and a computable multiplier $C'(\eta)$ for integer triples $a_0 + b_0 = c_0$ \ep{Paper claim}. Appendix~A further gives an explicit six-fold exponential tower bound for integer $abc$: for real $\eta > 0$ and $N = 1 + \lceil 1/\eta \rceil$, $c_0 \le \max\{\mathrm{tow}_6(10^{15} N), \rad(a_0 b_0 c_0)^{1+\eta}\}$ (\mscite{Theorem~A.1, p.~96}{5126-5133}) \ep{Paper claim}. 
+
+\mscite{Theorem~11.5, p.~74}{3978-3995} strengthens Theorem~A by two separate bounds \ep{Paper claim}:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=0.15em]
+\item In the log canonical inequality of Theorem~A, $N_S^{(1)}(D, x) + d(F)$ can be replaced by the smaller quantity
+\[
+  Q_{\mathcal{X}}(x) \;=\; \frac{1}{[F:\QQ]} \sum_{w} q_w(x) \log \#\kappa(w),
+\]
+where $w$ runs over the nonexcluded finite places of $F$, $q_w(x)$ is the ramification index $e_w$ if $x$ reduces into $\mathcal{D}$ at $w$, and otherwise $q_w(x)$ is the length of the image of $x_w^* \Omega^1_{\mathcal{X}/\ZZ} \to \Omega^1_{A_w/\ZZ}$, with $A_w$ the local ring of $\OO_F$ at $w$ (\mscite{Section~11.3, p.~73}{3902-3926}).
+\item For every $1 \le l \le \dim X$ and every $l$-plane $W \subset \Omega^1_{X/K}(\log D)_x \otimes \overline{F}$, the height of the tautological determinant $M_{l,X}$ on the Grassmannian of $l$-planes satisfies $h_{M_{l,X}}(x, W) \le E_{\mathcal{P}}(x, W) + \varepsilon\, h_A(x) + C$. Here $\mathcal{P}$ is a cofinite set of good primes and $E_{\mathcal{P}}(x, W)$ is a normalized sum, over the places above $\mathcal{P}$, of the lengths of the images of $W$ under pairing with the Euler vector (\mscite{Section~11.1, p.~71}{3805-3830}).
+\end{enumerate}
+
+To pass from the varying exceptional sets of Theorem~A to a single geometric exceptional locus, OpenAI states a logarithmic version of Lang's geometric conjecture and a uniform pseudoeffective lower bound \ep{Paper claim}:
+
+\begin{claimstmt}[OpenAI Theorem~14.1: Geometric exceptional locus and uniform slope, \mscite{Theorem~14.1, p.~82}{4418-4433} \ep{Paper claim}]
+Let $X$ be integral and projective over an algebraically closed field $k$ of characteristic zero, $D \subsetneq X$ closed, and $H$ ample on $X$. Suppose $(X, D)$ is of log general type. Then the union $E(X, D)$ in~\eqref{eq:geom-exc} is proper and closed, and its formation commutes with extensions of algebraically closed fields $K/k$. Moreover, there exists a rational $b > 0$ such that over every algebraically closed $K/k$, every marked morphism $f \colon (V, S) \to (X_K, D_K)$ (with $V$ smooth integral projective and $S \supseteq (f^{-1}D_K)_{\mathrm{red}}$ simple normal crossings) that is generically finite onto a positive-dimensional image meeting $X_K \setminus E(X, D)_K$ satisfies
+\[
+  K_V + S - b\, f^* H_K \quad\text{is pseudoeffective.}
+\]
+In particular, every nonconstant morphism $f \colon C \to X_K$ from a smooth projective curve meeting $X_K \setminus E(X, D)_K$ satisfies $b \deg_C f^* H_K \le 2g(C) - 2 + \# f^{-1}(D_K)$.
+\end{claimstmt}
+
+For a projective pair $(X, D)$ of log general type over a number field $K$ with $\dim X > 0$ and $H$ ample, let $U = X \setminus E(X, D)$ (using the Galois descent of $E(X_{\Kbar}, D_{\Kbar})$) and define the \emph{slope threshold} (\mscite{Section~1.3, pp.~3--4}{151-172})
+\begin{equation}
+\label{eq:oai-tau}
+  \tau \;=\; \inf_{Y, f}\; \sup\bigl\{t \ge 0 : K_V + \Delta - t f^* H \text{ is pseudoeffective}\bigr\},
+\end{equation}
+where $Y \subset X_{\Kbar}$ runs over positive-dimensional integral subvarieties meeting $U_{\Kbar}$ and $f \colon V \to Y$ over log resolutions with $\Delta = (f^{-1}D_{\Kbar})_{\mathrm{red}}$; Theorem~14.1 gives $0 < \tau < \infty$ \ep{Paper claim}.
+
+\begin{claimstmt}[OpenAI Theorems~B and~C: Open height bound and strong Bombieri--Lang, \mscite{Theorem~B, p.~4}{173-179} and \mscite{Theorem~C, p.~4}{192-204} \ep{Paper claim}]
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.25em]
+\item \emph{Theorem~B:} Let $(X, D)$ be a projective pair of log general type over a number field $K$ with $X$ geometrically integral, $\dim X > 0$, $D \subsetneq X$ closed, and $H$ ample. For every finite place set $S$ containing all archimedean places, integer $r \ge 1$, and real $0 < c < \tau$,
+\[
+  c\, h_H(x) \;\le\; d(F) + N_S^{(1)}(D, x) + O_{r, c}(1)
+\]
+for every $x \in U(\Kbar)$ with $F = K(x)$ and $[F : K] \le r$.
+\item \emph{Theorem~C:} Let $K$ be a finitely generated field of characteristic zero, and let $(X, D)$ be a projective pair of log general type over $K$ with $X$ geometrically integral and $D \subsetneq X$ closed. Put $U = X \setminus E(X, D)$. For every finitely generated field extension $K'/K$:
+  \begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=0.15em]
+  \item If $D = \emptyset$, then $U(K')$ is finite.
+  \item If $A \subset K'$ is a finitely generated $\ZZ$-algebra with fraction field $K'$ and $\mathcal{U} \to \Spec A$ is a separated finite-type $A$-scheme with an identification $\mathcal{U}_{K'} \simeq (X \setminus D)_{K'}$, then $\{x \in \mathcal{U}(A) : x_{K'} \in U(K')\}$ is finite.
+  \end{enumerate}
+\end{enumerate}
+\end{claimstmt}
+
+The manuscript explicitly notes that Theorems~B and~C give neither an algorithm to compute $E(X, D)$ nor effective finiteness on its complement (\mscite{Section~1.3, pp.~3--4}{151-204}) \ep{Paper claim}.
+
+\subsection{OpenAI's Lean comparator statements}
+In OpenAI's Lean repository (\code{openai/math}, family~383), the results corresponding to this manuscript are specified across three standalone comparator challenge files over Mathlib: \code{TruncatedVojta.lean}, \code{EffectiveVojta.lean}, and \code{UnboundedVojta.lean} \ep{Stated in the Lean source}.
+
+\paragraph{1. \code{TruncatedVojta.lean} (Theorems A, B, and C without computability).}
+Schemes live in \code{Scheme.\{0\}}, line bundles are objects \code{L : X.Modules} satisfying \code{IsLine L} (locally isomorphic to the structure sheaf), and \code{Projective π} means a closed immersion into a finite projective space \code{Proj (MvPolynomial.homogeneousSubmodule ι ℤ)} over the base \ep{Stated in the Lean source}. Bigness \code{Big π L} requires \code{∃ d : ℕ, topologicalKrullDim X = d ∧ ∃ C : ℕ, ∃ᶠ n in atTop, n \textasciicircum{} d ≤ C * dimensionOfSections π (tensorPow L n)}. Simple normal crossings \code{HasSimpleNormalCrossings D} means every stalk ideal \code{idealAt D x} is generated by a product of distinct members of a regular system of parameters (\code{Crossing}); geometric normal crossings \code{HasNormalCrossings D} means \code{Crossing} holds étale locally \ep{Stated in the Lean source}. The canonical bundle \code{Canonical π K} is characterized via universal properties of the Kähler differential sheaf (\code{IsKaehlerDifferentialSheaf}), local freeness of rank $n$, and exterior power (\code{IsExteriorPower}), and \code{logCanonicalBundle π D} is selected via \code{Classical.epsilon} \ep{Stated in the Lean source}.
+
+Arithmetic normalizations follow Arakelov geometry: \code{AlgPt π} is a $K$-morphism $\Spec \Kbar \to X$, \code{FieldOfDefinition x} packages the minimal intermediate number field $F = K(x) \subset \Kbar$ with its descended point \code{desc}, \code{normalizedLogDiscriminant F} is $\log|\Disc F|/[F:\QQ]$, \code{CountingModel π} is a proper model over $\OO_{K, S_0}$, \code{count M D x} is the normalized truncated sum of $\log \#\kappa(w)$ over finite primes $w \nmid S_0$ reducing into $\overline{j(D)}$, and \code{Weil L h} asserts that $h$ agrees up to $O(1)$ with the Arakelov height attached to a proper $\OO_K$-model \code{Model π L} and a continuous conjugation-invariant Hermitian metric \code{Hermitian π b} \ep{Stated in the Lean source}.
+
+\LeanSnippet{oai_truncated_vojta.lean}{lean/ComparatorChallenges/TruncatedVojta.lean (lines 281--293)}
+
+The geometric exceptional locus \code{E π D} is defined directly by pulling back to $\Kbar$, taking the union of $D_{\Kbar}$ and all positive-dimensional closed integral subvarieties not of log general type relative to $D_{\Kbar}$, and projecting to $X$ \ep{Stated in the Lean source}:
+
+\LeanSnippet{oai_exceptional_union.lean}{lean/ComparatorChallenges/TruncatedVojta.lean (lines 318--331)}
+
+Here \code{GeneralType} means existence of a smooth projective birational resolution whose reduced inverse boundary has simple normal crossings and whose log canonical bundle is big \ep{Stated in the Lean source}. The slope threshold \code{slopeThreshold π D H} formalizes~\eqref{eq:oai-tau} using the closure of the effective numerical cone on curves \code{Curve X}. Theorems~B and~C then appear as:
+
+\LeanSnippet{oai_height_bound_on_open.lean}{lean/ComparatorChallenges/TruncatedVojta.lean (lines 381--394)}
+
+\LeanSnippet{oai_strong_bombieri_lang.lean}{lean/ComparatorChallenges/TruncatedVojta.lean (lines 405--424)}
+
+\begin{remark}[Omission of Lang's geometric conjecture from the comparator file \ep{Stated in the Lean source; Interpretation}]
+\label{rem:oai-comparator-gap}
+Inspecting \code{TruncatedVojta.lean} and \code{TruncatedVojta.json} reveals a structural omission in the comparator specification: neither \code{height\_bound\_on\_open} nor \code{strong\_bombieri\_lang} (nor any other file in \code{lean/ComparatorChallenges/}) asserts \code{IsClosed (E π D) ∧ E π D ≠ Set.univ} or \code{0 < slopeThreshold π D H}. Read in isolation, \code{strong\_bombieri\_lang} would be vacuously true if \code{E π D = Set.univ}, and \code{height\_bound\_on\_open} would be vacuously true if \code{slopeThreshold π D H ≤ 0}. Inside OpenAI's solution tree, which we did not build, both geometric theorems \emph{are} stated, with proof terms given---as \code{exceptional\_valid : ExceptionalLocusTheorem} and \code{thresholds\_valid : PositiveGeometricThreshold} in \code{OAI/NumberTheory/Vojta/Geometry/HeightAndFiniteness.lean}, identified with \code{E π D} and \code{slopeThreshold π D H} via \code{exceptionalLocus\_eq} and \code{slopeThreshold\_eq} and packaged into \code{geometric\_and\_arithmetic\_setup} in \code{OAI/NumberTheory/Vojta/Main.lean} \ep{Stated in the Lean source}. A text search finds no \code{sorry} and no \code{axiom} declaration under \code{OAI/NumberTheory/Vojta} and \code{OAI/NumberTheory/EffectiveVojta}; this is a text search only, not a check of the proofs. The two theorems are not comparator targets in \code{TruncatedVojta.json}. The scope text of \code{lean/docs/383.md} does say that ``Lean proves Lang's geometric conjecture'', but it names no declaration for this, and its table of comparator statements has no row for it \ep{Stated in the Lean source}. By contrast, \code{truncated\_height\_inequality} explicitly asserts \code{IsClosed Z ∧ Z ≠ Set.univ} directly in the comparator file.
+\end{remark}
+
+\paragraph{2. \code{EffectiveVojta.lean} (Computable Theorem~A).}
+The second comparator file formalizes the computability content of Theorem~A \ep{Stated in the Lean source}. A structure \code{Problem} packages a smooth proper integral $X/K$, étale-local normal crossings divisor $D$, big line bundle \code{err}, projective modification $f \colon Y \to X$, affine patches in the isomorphism locus, globally generated \code{Presentation}s of $f^*(K_X + D)$ and $f^*\text{\code{err}}$ (evaluated via Mathlib's \code{Height.logHeight} divided by the joint field degree), a contact specification (either a proper model or homogeneous projective equations), a degree bound $b \ge 1$, and a rational $\varepsilon > 0$. Finite codes \code{Input} encode these data relative to a primitive element $\alpha$ of $K$; outputs \code{Cut := ℕ × Poly} select a patch index and a polynomial whose nonvanishing locus defines the good open set \ep{Stated in the Lean source}. Three theorems assert encoding existence and partial-recursive (\code{Partrec}) solvers in both constant-finding and prescribed-constant modes:
+
+\LeanSnippet{oai_effective_vojta.lean}{lean/ComparatorChallenges/EffectiveVojta.lean (lines 1039--1059)}
+
+Two minor specification differences separate \code{EffectiveVojta.lean} from \code{TruncatedVojta.lean} \ep{Stated in the Lean source; Interpretation}: (i) \code{EffectiveVojta.lean} defines \code{FixedRank.Canonical} with an explicit \code{topologicalKrullDim X = n} clause omitted in \code{TruncatedVojta.lean} (equivalent on nonempty smooth integral $K$-varieties, where $\Omega^1_{X/K}$ has unique local rank $\dim X$), and (ii) \code{Problem.Correct} places \code{supp x.val ∉ P.D.support} as an explicit hypothesis rather than requiring \code{P.D.support ⊆ Z} inside \code{Problem.Solved}.
+
+\paragraph{3. \code{UnboundedVojta.lean} (Varying-base relative inequality).}
+The third comparator file formalizes a relative truncated Vojta inequality over a varying base number field $F$ \ep{Stated in the Lean source}. For a real exponent $u > 0$, define the base cost \code{cost u F} $= [F:\QQ]^u (1 + d(F))$ and the relative ramification charge \code{charge F E} $= [E:\QQ]^{-1} \sum_w (e(w/\OO_F) - 1) \log \#\kappa(w)$:
+
+\LeanSnippet{oai_relative_vojta.lean}{lean/ComparatorChallenges/UnboundedVojta.lean (lines 284--300)}
+
+Although listed alongside the preprint in \code{lean/docs/383.md}, \code{relative\_truncated\_height\_inequality} does not appear in OpenAI's 11~December 2026 manuscript \ep{Stated in the Lean source; Interpretation}.

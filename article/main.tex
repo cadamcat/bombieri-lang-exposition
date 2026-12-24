@@ -1,0 +1,163 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{fvextra}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\pdfstringdefDisableCommands{\def\code#1{#1}}
+
+\emergencystretch=1.8em
+
+% Typography
+\setmainfont[
+  BoldFont=STIXTwoText-Bold.otf,
+  ItalicFont=STIXTwoText-Italic.otf,
+  BoldItalicFont=STIXTwoText-BoldItalic.otf
+]{STIXTwoText-Regular.otf}
+\setmathfont{STIXTwoMath-Regular.otf}
+\setmonofont[
+  Scale=0.80,
+  BoldFont=DejaVuSansMono-Bold.ttf,
+  ItalicFont=DejaVuSansMono-Oblique.ttf
+]{DejaVuSansMono.ttf}
+
+% Map the four Unicode symbols in extracted Lean snippets absent from DejaVu Sans Mono
+% via native XeTeX interchar classes (only affects horizontal text mode, never math mode).
+\newfontfamily\leanmathfallback[Scale=0.84]{STIXTwoMath-Regular.otf}
+\XeTeXinterchartokenstate=1
+\newXeTeXintercharclass\LeanFallbackClass
+\XeTeXcharclass"226B=\LeanFallbackClass % ≫
+\XeTeXcharclass"22C3=\LeanFallbackClass % ⋃
+\XeTeXcharclass"27F6=\LeanFallbackClass % ⟶
+\XeTeXcharclass"1D4B5=\LeanFallbackClass % 𝒵
+\XeTeXinterchartoks 0 \LeanFallbackClass = {\begingroup\leanmathfallback}
+\XeTeXinterchartoks 4095 \LeanFallbackClass = {\begingroup\leanmathfallback}
+\XeTeXinterchartoks \LeanFallbackClass 0 = {\endgroup}
+\XeTeXinterchartoks \LeanFallbackClass 4095 = {\endgroup}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.15em}{0.45em}
+\titlespacing*{\subsection}{0pt}{0.85em}{0.3em}
+
+% Running headers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape The Bombieri--Lang conjecture in December 2026}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Macros required by citation & epistemic conventions
+\providecommand{\sourcepath}[1]{}
+\newcommand{\mscite}[2]{#1\sourcepath{ (#2)}}
+\newcommand{\ep}[1]{(\emph{#1})}
+
+% Breakable monospace code macro safe inside hyperref bookmarks
+\ExplSyntaxOn
+\tl_new:N \l_expo_code_tl
+\cs_new_protected:Npn \expo_code_render:n #1
+  {
+    \group_begin:
+    \ttfamily\small
+    \cs_set:Npn \_ {\textunderscore\allowbreak}
+    \tl_set:Nn \l_expo_code_tl {#1}
+    \tl_replace_all:Nnn \l_expo_code_tl {.} {.\allowbreak}
+    \tl_replace_all:Nnn \l_expo_code_tl {/} {/\allowbreak}
+    \tl_replace_all:Nnn \l_expo_code_tl {-} {-\allowbreak}
+    \tl_replace_all:Nnn \l_expo_code_tl {,} {,\allowbreak}
+    \tl_use:N \l_expo_code_tl
+    \group_end:
+  }
+\newcommand{\code}[1]{\texorpdfstring{\expo_code_render:n{#1}}{#1}}
+\ExplSyntaxOff
+
+% Included verbatim Lean excerpts (extracted by script into article/generated/)
+\newcommand{\LeanSnippet}[2]{%
+  \par\vspace{0.25em}\noindent%
+  \begin{minipage}{\linewidth}%
+  \VerbatimInput[
+    breaklines=true,
+    breakanywhere=true,
+    baselinestretch=0.88,
+    fontsize=\scriptsize,
+    frame=single,
+    framerule=0.4pt,
+    rulecolor=\color{black!30},
+    framesep=3.5pt,
+    label={\footnotesize\texttt{#2}},
+    labelposition=topline
+  ]{generated/#1}%
+  \end{minipage}\par\vspace{0.25em}%
+}
+
+% Theorem environments
+\theoremstyle{definition}
+\newtheorem{conjecture}{Conjecture}[section]
+\newtheorem{definition}[conjecture]{Definition}
+\newtheorem{claimstmt}[conjecture]{Statement}
+\newtheorem{remark}[conjecture]{Remark}
+\newtheorem{theorem}[conjecture]{Theorem}
+
+% Common math notation (braced so bare subscripts/superscripts work under unicode-math)
+\newcommand{\QQ}{{\mathbb{Q}}}
+\newcommand{\ZZ}{{\mathbb{Z}}}
+\newcommand{\RR}{{\mathbb{R}}}
+\newcommand{\CC}{{\mathbb{C}}}
+\newcommand{\PP}{{\mathbb{P}}}
+\newcommand{\AAff}{{\mathbb{A}}}
+\newcommand{\OO}{{\mathcal{O}}}
+\newcommand{\Kbar}{{\overline{K}}}
+\newcommand{\Qbar}{{\overline{\mathbb{Q}}}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title{\Large\bfseries The Bombieri--Lang conjecture in December 2026:\\[0.25em]
+\large\normalfont Formal statements, proof architectures, and comparison with the conjecture}
+\author{Yao Xu}
+\date{Version 1.0, 24 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In December 2026, two groups announced proofs of the Bombieri--Lang conjecture and Vojta's truncated height conjecture over number fields: Levent Alpöge, an anonymous collaborator, and Claude (statements published 7~December 2026; Lean proofs released 12~December 2026), and OpenAI (preprint \emph{Vojta's conjecture and strong Bombieri--Lang} dated 11~December 2026, accompanied by a Lean development). MathDB entry \#316090 keeps the conjecture marked open, because no independent assessment has confirmed that the claimed proofs establish the stated result, and adds the caveat that the checked formal statements may not capture the standard conjecture or its full quantification over number fields. This exposition sets out the classical conjecture and its context, translates every relevant formal statement from both Lean developments into mathematical language, compares them term by term against MathDB \#316090, summarizes the proof architecture of OpenAI's manuscript and the module structure of the Alpöge--anonymous--Claude development, and separates proved classical facts from manuscript claims, Lean statements, independent checker reports, and mathematical interpretation. We did not author, compile, or check either Lean proof; our contribution is the exposition and statement audit alone.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+\vspace{0.4em}
+
+\input{sections/01_overview}
+\input{sections/02_problem_history}
+\input{sections/03_mathdb_and_openai_statements}
+\input{sections/04_alpoge_statements}
+\input{sections/05_correspondence}
+\input{sections/06_openai_proof}
+\input{sections/07_alpoge_architecture}
+\input{sections/08_status_caveats}
+
+{\small
+\bibliographystyle{amsalpha}
+\bibliography{refs}
+}
+
+\vspace{1.2em}
+\noindent\textit{Prepared with the assistance of AI.}
+
+\end{document}

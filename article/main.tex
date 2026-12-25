@@ -59,10 +59,9 @@
 \fancyhead[R]{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
-% Macros required by citation & epistemic conventions
+% Citation macro: the second argument gives the lines of the manuscript text and is not printed
 \providecommand{\sourcepath}[1]{}
 \newcommand{\mscite}[2]{#1\sourcepath{ (#2)}}
-\newcommand{\ep}[1]{(\emph{#1})}
 
 % Breakable monospace code macro safe inside hyperref bookmarks
 \ExplSyntaxOn
@@ -130,13 +129,13 @@
 \title{\Large\bfseries The Bombieri--Lang conjecture in December 2026:\\[0.25em]
 \large\normalfont Formal statements, proof architectures, and comparison with the conjecture}
 \author{Yao Xu}
-\date{Version 1.0, 24 December 2026}
+\date{Version 1.2, 25 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-In December 2026, two groups announced proofs of the Bombieri--Lang conjecture and Vojta's truncated height conjecture over number fields: Levent Alpöge, an anonymous collaborator, and Claude (statements published 7~December 2026; Lean proofs released 12~December 2026), and OpenAI (preprint \emph{Vojta's conjecture and strong Bombieri--Lang} dated 11~December 2026, accompanied by a Lean development). MathDB entry \#316090 keeps the conjecture marked open, because no independent assessment has confirmed that the claimed proofs establish the stated result, and adds the caveat that the checked formal statements may not capture the standard conjecture or its full quantification over number fields. This exposition sets out the classical conjecture and its context, translates every relevant formal statement from both Lean developments into mathematical language, compares them term by term against MathDB \#316090, summarizes the proof architecture of OpenAI's manuscript and the module structure of the Alpöge--anonymous--Claude development, and separates proved classical facts from manuscript claims, Lean statements, independent checker reports, and mathematical interpretation. We did not author, compile, or check either Lean proof; our contribution is the exposition and statement audit alone.
+In December 2026 two groups announced proofs of the Bombieri--Lang conjecture and of Vojta's truncated height conjecture over number fields. Levent Alpöge, an anonymous collaborator, and Claude published Lean statements on 7~December and Lean proofs on 12~December; OpenAI's preprint \emph{Vojta's conjecture and strong Bombieri--Lang} is dated 11~December and is accompanied by a Lean development. This article explains the conjecture and its context, writes every relevant formal statement of the two developments in mathematical language, and compares each with the conjecture as MathDB entry \#316090 states it. Both developments quantify over all number fields. Two of the theorems in OpenAI's comparator file, however, would say nothing if the exceptional set were the whole variety or if a certain slope threshold were not positive, and the facts that exclude this are stated only in another part of the development. We then explain the argument of OpenAI's manuscript, giving the idea of each stage before its details, and describe the module structure of the Alpöge--anonymous--Claude development. We compared statements; we did not build or check either Lean development, and we do not judge whether the proofs are correct. Andrew Sutherland reports that the Alpöge--anonymous--Claude proofs pass several independent proof checkers; our sources contain no such report for OpenAI's. As of 22~December 2026, MathDB keeps the conjecture open, because no independent assessment has confirmed that the claimed proofs establish the stated result, and it warns that the checked formal statements may not capture the standard conjecture or its full quantification over number fields.
 \end{abstract}
 
 \setcounter{tocdepth}{1}
